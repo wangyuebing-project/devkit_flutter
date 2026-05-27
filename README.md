@@ -11,6 +11,7 @@
 已完成文档：
 
 - [需求文档](docs/requirements.md)
+- [技术方案](docs/technical-design.md)
 
 ## MVP 计划功能
 
@@ -54,4 +55,3 @@ flutter run -d chrome
 - 本地数据处理能力
 - Flutter Web 适配能力
 - 后续扩展到 Android 客户端的可能性
-
