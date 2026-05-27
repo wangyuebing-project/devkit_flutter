@@ -12,6 +12,7 @@
 
 - [需求文档](docs/requirements.md)
 - [技术方案](docs/technical-design.md)
+- [实现步骤](docs/implementation-plan.md)
 
 ## MVP 计划功能
 
