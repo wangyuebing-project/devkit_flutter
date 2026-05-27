@@ -6,7 +6,7 @@
 
 ## 项目状态
 
-当前处于需求设计阶段。
+MVP 工具已完成：JSON、时间戳、Base64、URL、正则表达式和颜色格式转换均已接入。
 
 已完成文档：
 
@@ -40,7 +40,7 @@
 flutter --version
 ```
 
-后续创建 Flutter 项目后，可以通过 Chrome 运行：
+可以通过 Chrome 运行：
 
 ```bash
 flutter run -d chrome
