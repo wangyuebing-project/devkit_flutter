@@ -1,153 +1,153 @@
-# DevKit Flutter Requirements
+# DevKit Flutter 需求文档
 
-## 1. Project Overview
+## 1. 项目概述
 
-DevKit Flutter is a local-first developer toolbox built with Flutter. The first version targets Flutter Web, so it can run in Chrome without Android Studio, Xcode, or a backend service.
+DevKit Flutter 是一个使用 Flutter 构建的本地优先开发者工具箱。第一版优先面向 Flutter Web，可以直接在 Chrome 中运行，不依赖 Android Studio、Xcode 或后端服务。
 
-The project is intended as a portfolio project for demonstrating Flutter UI development, modular tool architecture, local state management, responsive layout, and practical developer-product thinking.
+这个项目会作为个人作品集项目，用来展示 Flutter UI 开发、模块化工具架构、本地状态管理、响应式布局，以及对开发者工具类产品的理解。
 
-## 2. Target Users
+## 2. 目标用户
 
-- Frontend developers who frequently handle JSON, timestamps, encoding, colors, and regular expressions.
-- Developers who want lightweight tools that can run locally in the browser.
-- Interviewers or recruiters reviewing a complete Flutter project with clear product scope and engineering structure.
+- 经常处理 JSON、时间戳、编码、颜色、正则表达式的前端开发者。
+- 希望在浏览器里使用轻量开发工具的程序员。
+- 面试时查看项目完整度、工程结构和产品思路的面试官。
 
-## 3. Product Goals
+## 3. 产品目标
 
-- Provide common developer utilities in one clean interface.
-- Work fully offline after the app loads.
-- Support desktop and mobile-width browser layouts.
-- Keep each tool independent and easy to extend.
-- Make the codebase readable enough to discuss in interviews.
+- 把常用开发工具整合到一个清晰、易用的界面中。
+- 核心功能在本地完成，不依赖后端接口。
+- 支持桌面浏览器和移动端宽度的响应式布局。
+- 每个工具模块相互独立，方便后续扩展。
+- 代码结构清楚，便于在面试中讲解。
 
-## 4. Non-Goals
+## 4. 非目标
 
-- No backend service in the first version.
-- No user account system.
-- No cloud sync.
-- No native Android or iOS packaging in the first milestone.
-- No complex plugin system before the MVP is stable.
+- 第一版不做后端服务。
+- 第一版不做登录注册。
+- 第一版不做云同步。
+- 第一阶段不打包 Android 或 iOS。
+- MVP 稳定前不做复杂插件系统。
 
-## 5. MVP Feature Scope
+## 5. MVP 功能范围
 
-### 5.1 JSON Formatter
+### 5.1 JSON 格式化
 
-Users can paste JSON text and format it into readable indentation.
+用户可以粘贴 JSON 文本，并将其格式化为易读的缩进结构。
 
-Required behavior:
+必需能力：
 
-- Format valid JSON.
-- Show clear error messages for invalid JSON.
-- Support compact output.
-- Support copy-to-clipboard.
-- Preserve input until the user clears it.
+- 格式化合法 JSON。
+- 对非法 JSON 给出明确错误提示。
+- 支持压缩为单行 JSON。
+- 支持一键复制结果。
+- 用户主动清空前保留输入内容。
 
-### 5.2 Timestamp Converter
+### 5.2 时间戳转换
 
-Users can convert timestamps and human-readable date strings.
+用户可以在 Unix 时间戳和可读日期时间之间互相转换。
 
-Required behavior:
+必需能力：
 
-- Convert Unix seconds to local datetime.
-- Convert Unix milliseconds to local datetime.
-- Convert datetime input to Unix seconds and milliseconds.
-- Show current timestamp.
-- Support one-click copy.
+- 秒级时间戳转换为本地时间。
+- 毫秒级时间戳转换为本地时间。
+- 日期时间转换为秒级和毫秒级时间戳。
+- 展示当前时间戳。
+- 支持一键复制结果。
 
-### 5.3 Base64 Encoder / Decoder
+### 5.3 Base64 编码 / 解码
 
-Users can encode plain text to Base64 and decode Base64 back to text.
+用户可以将普通文本编码为 Base64，也可以将 Base64 解码为普通文本。
 
-Required behavior:
+必需能力：
 
-- Encode UTF-8 text.
-- Decode valid Base64 text.
-- Show validation errors for invalid Base64.
-- Support copy and clear actions.
+- 支持 UTF-8 文本编码。
+- 支持合法 Base64 解码。
+- 对非法 Base64 给出错误提示。
+- 支持复制和清空操作。
 
-### 5.4 URL Encoder / Decoder
+### 5.4 URL 编码 / 解码
 
-Users can encode and decode URL strings.
+用户可以对 URL 或普通文本进行编码和解码。
 
-Required behavior:
+必需能力：
 
-- Encode full text with percent-encoding.
-- Decode percent-encoded text.
-- Handle malformed input safely.
-- Support copy and clear actions.
+- 支持百分号编码。
+- 支持解码百分号编码内容。
+- 对格式异常的输入进行安全处理。
+- 支持复制和清空操作。
 
-### 5.5 Regex Tester
+### 5.5 正则表达式测试
 
-Users can test regular expressions against sample text.
+用户可以输入正则表达式和测试文本，查看匹配结果。
 
-Required behavior:
+必需能力：
 
-- Input regex pattern and sample text.
-- Highlight or list matches.
-- Show match count.
-- Show errors for invalid regex patterns.
-- Support common flags where Flutter Web allows them.
+- 输入正则表达式。
+- 输入测试文本。
+- 展示匹配数量。
+- 展示匹配内容列表，或在文本中高亮匹配结果。
+- 对非法正则表达式给出错误提示。
 
-### 5.6 Color Converter
+### 5.6 颜色格式转换
 
-Users can convert colors between common formats.
+用户可以在常见颜色格式之间进行转换。
 
-Required behavior:
+必需能力：
 
-- Input HEX color.
-- Convert to RGB.
-- Convert to HSL if feasible in MVP.
-- Preview color swatch.
-- Support copy for each output value.
+- 输入 HEX 颜色。
+- 转换为 RGB。
+- MVP 中尽量支持 HSL。
+- 展示颜色预览色块。
+- 每个输出值支持一键复制。
 
-## 6. Nice-To-Have Features
+## 6. 可选增强功能
 
-- Dark mode and light mode.
-- Recent tool history stored locally.
-- Favorite tools.
-- Import/export tool data as JSON.
-- Keyboard shortcuts for run, copy, clear.
-- GitHub Pages deployment.
-- Android build after Android SDK is installed.
+- 深色模式和浅色模式。
+- 本地保存最近使用记录。
+- 收藏常用工具。
+- 导入 / 导出工具数据。
+- 运行、复制、清空等键盘快捷键。
+- 部署到 GitHub Pages。
+- 后续安装 Android SDK 后支持 Android 打包。
 
-## 7. Information Architecture
+## 7. 信息架构
 
-The app uses a two-level structure:
+应用采用两层结构：
 
-- Main shell: navigation, theme switch, tool search, responsive layout.
-- Tool modules: independent pages or panels for each utility.
+- 主框架：导航、主题切换、工具搜索、响应式布局。
+- 工具模块：每个工具拥有独立页面或独立面板。
 
-Recommended first navigation:
+第一版导航建议：
 
 - JSON
-- Timestamp
+- 时间戳
 - Base64
 - URL
-- Regex
-- Color
+- 正则
+- 颜色
 
-## 8. UX Requirements
+## 8. 交互体验要求
 
-- The first screen should be the actual toolbox, not a marketing landing page.
-- Desktop layout should use a sidebar or rail navigation.
-- Mobile layout should use bottom navigation or a compact drawer.
-- Text inputs must be large enough for real developer data.
-- Errors should be specific and actionable.
-- Copy actions should provide visible feedback.
-- Tool output should never resize the whole layout unexpectedly.
+- 首页直接展示工具箱本身，不做营销型落地页。
+- 桌面端优先使用侧边栏或导航栏。
+- 移动端宽度下使用底部导航或紧凑菜单。
+- 输入区域要能承载真实开发场景中的长文本。
+- 错误提示要具体、可理解。
+- 复制操作要有明确反馈。
+- 工具输出区域不应该导致整体布局明显跳动。
 
-## 9. Technical Requirements
+## 9. 技术要求
 
-Recommended stack:
+推荐技术栈：
 
 - Flutter 3.44.0
 - Dart 3.12.0
-- Flutter Web as the first target
-- `go_router` for routing after multiple tool pages exist
-- `provider` or `riverpod` for state management
-- `shared_preferences` or local browser storage for lightweight local persistence
+- Flutter Web 作为第一目标平台
+- 多页面后可引入 `go_router`
+- 状态管理可选择 `provider` 或 `riverpod`
+- 轻量本地持久化可选择 `shared_preferences` 或浏览器本地存储
 
-Suggested project structure:
+建议项目结构：
 
 ```text
 lib/
@@ -168,62 +168,62 @@ lib/
     services/
 ```
 
-## 10. Data Storage
+## 10. 数据存储
 
-The MVP can start without persistent storage. Local persistence can be added for:
+MVP 可以先不做持久化。后续可以逐步保存：
 
-- Last input per tool.
-- Recently copied outputs.
-- Theme preference.
-- Favorite tools.
+- 每个工具的上次输入。
+- 最近复制过的输出。
+- 主题偏好。
+- 收藏工具。
 
-No personal or sensitive data should be sent to any server.
+所有核心数据都应在本地处理，不上传用户输入内容。
 
-## 11. Quality Requirements
+## 11. 质量要求
 
-- Run `flutter analyze` before every commit.
-- Add unit tests for pure conversion logic.
-- Keep UI and conversion logic separated.
-- Avoid network dependency for core tools.
-- Keep README updated with screenshots and run instructions.
+- 每次提交前运行 `flutter analyze`。
+- 对纯转换逻辑补充单元测试。
+- UI 和工具逻辑分离。
+- 核心工具不依赖网络请求。
+- README 持续补充截图、运行方式和在线预览地址。
 
-## 12. Milestones
+## 12. 里程碑
 
-### Milestone 1: Project Foundation
+### 里程碑 1：项目基础
 
-- Create Flutter project.
-- Set up routing or basic navigation.
-- Set up theme system.
-- Build responsive app shell.
-- Add README and requirements document.
+- 创建 Flutter 项目。
+- 搭建基础导航。
+- 搭建主题系统。
+- 实现响应式应用框架。
+- 补充 README 和需求文档。
 
-### Milestone 2: Core Tools
+### 里程碑 2：核心工具
 
-- Implement JSON Formatter.
-- Implement Timestamp Converter.
-- Implement Base64 Encoder / Decoder.
-- Implement URL Encoder / Decoder.
+- 实现 JSON 格式化。
+- 实现时间戳转换。
+- 实现 Base64 编码 / 解码。
+- 实现 URL 编码 / 解码。
 
-### Milestone 3: Portfolio Polish
+### 里程碑 3：作品集完善
 
-- Implement Regex Tester.
-- Implement Color Converter.
-- Add empty, error, and success states.
-- Add copy feedback.
-- Add screenshots to README.
+- 实现正则表达式测试。
+- 实现颜色格式转换。
+- 增加空状态、错误状态和成功状态。
+- 增加复制反馈。
+- 在 README 中补充截图。
 
-### Milestone 4: Deployment
+### 里程碑 4：部署展示
 
-- Build Flutter Web.
-- Deploy to GitHub Pages.
-- Add online demo link to README.
-- Add roadmap for Android packaging.
+- 构建 Flutter Web。
+- 部署到 GitHub Pages。
+- 在 README 中加入在线预览地址。
+- 增加 Android 打包路线说明。
 
-## 13. Interview Talking Points
+## 13. 面试讲解点
 
-- Why Flutter Web was chosen first for a low-spec development machine.
-- How each tool is isolated as a feature module.
-- How pure conversion logic is tested separately from UI.
-- How responsive layout is handled across desktop and mobile browser widths.
-- How the project can later expand to Android without changing the core business logic.
+- 为什么低配电脑阶段优先选择 Flutter Web。
+- 如何把每个工具拆成独立功能模块。
+- 如何把纯转换逻辑和 UI 分离。
+- 如何处理桌面端和移动端宽度下的响应式布局。
+- 项目后续如何扩展到 Android 客户端。
 
